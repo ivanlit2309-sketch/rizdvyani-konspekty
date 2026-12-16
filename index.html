@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Різдвяні конспекти</title>
+<!-- Шрифти: рукописний Marck Script (заголовки, кнопки) + чистий PT Sans (довгі тексти). Обидва з кирилицею. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button class="btn cap round" id="mute" aria-label="Вимкнути звук" title="Звук">🔊</button>
+
+<!-- ГОЛОВНА: ялинка (іграшки на неї вішає script.js), кнопка, підпис -->
+<main class="stage">
+  <div class="tree" id="tree"><img src="assets/yalynka.webp" alt="Новорічна ялинка"></div>
+  <button class="btn cap big" id="open">Перевірити конспекти</button>
+  <p class="sign">Робота Литовського Івана, 1УМЛ</p>
+</main>
+
+<!-- ВІКНО КОНСПЕКТІВ: ліворуч каталог іграшок, праворуч текст -->
+<div class="modal" id="modal" hidden>
+  <div class="panel cap" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <header><h2 id="mt">Конспекти</h2><button class="btn cap round small" id="close" aria-label="Закрити">✕</button></header>
+    <div class="body">
+      <ul class="catalog" id="catalog"></ul>
+      <section class="reader" id="reader" aria-live="polite"></section>
+    </div>
+  </div>
+</div>
+<script src="conspects.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

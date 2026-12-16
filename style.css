@@ -1,0 +1,75 @@
+/* ===== Базове ===== */
+:root{--gold:#f4cf83;--lime:#a6f06b;--ink:#fff6dc}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 'PT Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  /* рівний зелений градієнт зі світлим акцентом у центрі */
+  background:radial-gradient(ellipse 70% 60% at 50% 42%,#4b9652 0%,#277036 35%,#124524 68%,#082915 100%) fixed}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+
+/* ===== Рамка у стилі референсу: темно-зелене скло, золото→лайм, сніжна шапка ===== */
+.btn,.panel{border:4px solid transparent;
+  background:linear-gradient(155deg,#2c7a37,#05260f 58%,#0b3d17) padding-box,
+             linear-gradient(135deg,#f6d791,#b9782c 28%,#9be966 58%,#d49a47 85%,#f6d791) border-box;
+  box-shadow:inset 0 0 0 3px #0a3315,inset 0 0 0 4px rgba(160,255,140,.35),inset -14px -16px 30px rgba(150,255,80,.16),0 14px 30px rgba(0,0,0,.5)}
+.cap{position:relative}
+.cap::before{content:"";position:absolute;left:5%;right:5%;top:-15px;height:24px;z-index:2;pointer-events:none;background:#fff;
+  border-radius:30px 40px 22px 26px/28px 22px 16px 14px;box-shadow:inset 0 -5px 7px #cfe0d4,0 3px 8px rgba(0,0,0,.28)}
+.btn{cursor:pointer;color:var(--ink);font:700 1rem 'PT Sans',sans-serif;border-radius:999px;padding:.7em 1.6em;transition:filter .2s}
+.btn:hover{filter:brightness(1.2)}
+.round{width:52px;height:52px;padding:0;border-radius:50%;font-size:1.3rem;display:grid;place-items:center}
+.round::before{left:14%;right:14%;top:-11px;height:17px}
+.small{width:42px;height:42px;font-size:1rem}
+#mute{position:fixed;top:20px;right:18px;z-index:20}
+
+/* ===== Головна ===== */
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,24px);padding:30px 16px 18px;position:relative;z-index:1}
+.tree{position:relative;line-height:0}
+.tree::before{content:"";position:absolute;inset:-12% -30% -4%;z-index:-1;background:radial-gradient(closest-side,rgba(255,244,190,.4),transparent 72%);animation:breathe 5s ease-in-out infinite}
+.tree>img{width:min(96vw,calc(min(70vh,780px)*.811));height:auto;animation:halo 5s ease-in-out infinite}  /* ялинка більша + м'яка підсвітка силуету */
+.orn{position:absolute;transform:translateX(-50%)}
+.orn img{width:100%;transform-origin:50% 8%;animation:sway 4.5s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.big{font:400 clamp(1.7rem,5vw,2.4rem) 'Marck Script',cursive;padding:.4em 1.5em;text-shadow:0 0 12px rgba(255,220,130,.6);
+  animation:beat 3.4s ease-in-out infinite,glow 3.4s ease-in-out infinite}
+.sign{display:flex;align-items:center;gap:.7em;font:400 clamp(1.25rem,3.4vw,1.7rem) 'Marck Script',cursive;color:var(--gold);text-shadow:0 0 14px rgba(255,214,120,.45),0 2px 2px rgba(0,0,0,.5)}
+.sign::before,.sign::after{content:"";width:clamp(24px,8vw,70px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sign::after{transform:scaleX(-1)}
+
+/* ===== Вікно конспектів ===== */
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:2vh 1.5vw;background:rgba(2,18,8,.74);backdrop-filter:blur(5px);animation:fade .3s}
+.modal[hidden]{display:none}
+.panel{width:min(1320px,100%);height:min(92vh,880px);display:flex;flex-direction:column;border-radius:34px;padding:24px 22px 16px;animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
+.panel header{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px}
+h2{font:400 clamp(1.8rem,4vw,2.5rem) 'Marck Script',cursive;color:var(--gold)}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:372px 1fr;gap:16px}
+.catalog{list-style:none;padding:8px;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;align-content:start}
+.catalog li{display:flex;flex-direction:column;align-items:center}
+.toy{background:none;border:0;cursor:pointer;padding:4px;border-radius:50%;transition:transform .25s,filter .25s}
+.toy img{width:100%;max-width:104px;display:block}
+.toy:hover{transform:translateY(-3px) rotate(-3deg)}
+.toy.on{transform:scale(1.12);filter:drop-shadow(0 0 12px #ffe39a)}
+.dl{font:400 1.1rem 'Marck Script',cursive;color:var(--gold)} /* підпис, не кнопка */
+a.dl{text-decoration:underline dotted}
+.reader{overflow:auto;border-radius:22px;padding:26px 36px;background:rgba(2,24,10,.55);border:1px solid rgba(244,207,131,.28);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.reader.empty{display:grid;place-items:center}
+.hint{font:400 1.55rem/1.5 'Marck Script',cursive;color:var(--gold);text-align:center;max-width:22em}
+.doc{animation:rise .45s ease both;max-width:82ch}
+.doc h3{font:400 1.45rem 'Marck Script',cursive;color:var(--gold);margin:1.1em 0 .2em}
+.doc h2{line-height:1.15;margin-bottom:.4em}.doc p{margin:.8em 0}.doc li{margin:.4em 0}.doc p.src{font-size:.92rem;opacity:.85;margin-top:1.6em;padding-top:.8em;border-top:1px solid rgba(244,207,131,.3)}.doc ul,.doc ol{padding-left:1.3em}
+
+@media(max-width:760px){
+  .panel{height:96vh;padding:20px 12px 12px;border-radius:26px}
+  .body{grid-template-columns:1fr;grid-template-rows:minmax(0,38%) 1fr}
+  .catalog{grid-template-columns:repeat(4,1fr);gap:8px 2px}.dl{font-size:.95rem}
+  .reader{padding:16px}}
+
+/* ===== Анімації ===== */
+@keyframes beat{0%,100%{transform:scale(1)}20%,60%{transform:scale(1.06)}40%{transform:scale(1)}70%{transform:scale(1.06) rotate(-2deg)}80%{transform:scale(1.06) rotate(2deg)}90%{transform:scale(1.06)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 6px rgba(166,240,107,.35))}50%{filter:drop-shadow(0 0 22px rgba(255,226,140,.8))}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes halo{0%,100%{filter:drop-shadow(0 0 7px rgba(190,255,150,.4)) drop-shadow(0 0 22px rgba(255,236,150,.22)) drop-shadow(0 14px 20px rgba(0,0,0,.4))}50%{filter:drop-shadow(0 0 11px rgba(200,255,160,.62)) drop-shadow(0 0 32px rgba(255,236,150,.38)) drop-shadow(0 14px 20px rgba(0,0,0,.4))}}
+@keyframes breathe{50%{opacity:.7;transform:scale(1.05)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
